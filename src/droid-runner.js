@@ -46,7 +46,9 @@ async function collectDirectory(source, destination) {
 async function reportStatus(outputDirectory, reportFile) {
   if (!reportFile) return null;
   const html = await fs.readFile(path.join(outputDirectory, reportFile), "utf8").catch(() => "");
-  const status = html.match(/class="dc-pill dc-pill-(pass|fail|error|stopped|skipped)"/)?.[1];
+  // Droid 2.56 renders the run status on the header tile. Older reports use a pill.
+  const status = html.match(/class="dc-run-tile dc-tone-(\w+)"/)?.[1]
+    ?? html.match(/class="dc-pill dc-pill-(pass|fail|error|stopped|skipped)"/)?.[1];
   if (status === "pass") return "passed";
   if (status === "stopped") return "cancelled";
   if (status === "fail" || status === "error") return "test_failed";
