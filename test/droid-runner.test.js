@@ -68,7 +68,7 @@ test("runs selected tests in one process and reports each result", async () => {
       );
       child.stdout.write("Open app\nVerify home\n");
       const firstReport = path.join(outputDirectory, "login--report.html");
-      await fs.writeFile(firstReport, htmlReport("fail"));
+      await fs.writeFile(firstReport, '<div class="dc-run-tile dc-tone-fail" title="Test run · Failed"></div>');
       child.stdout.write(`HTML report saved: ${firstReport}\n`);
       child.stdout.write("[2/2] tests/checkout.dcua\n");
       child.stdout.write(
@@ -81,7 +81,7 @@ test("runs selected tests in one process and reports each result", async () => {
       child.stdout.write("Open cart\n");
       child.stdout.write("Test completed successfully.\n");
       const secondReport = path.join(outputDirectory, "checkout--report.html");
-      await fs.writeFile(secondReport, htmlReport("pass"));
+      await fs.writeFile(secondReport, '<div class="dc-run-tile dc-tone-pass" title="Test run · Passed"></div>');
       child.stdout.write(`HTML report saved: ${secondReport}\n`);
       const reportPath = args[args.indexOf("--report") + 1];
       const metadataPath = args[args.indexOf("--report-metadata") + 1];
